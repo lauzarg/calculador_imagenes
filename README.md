@@ -1,17 +1,37 @@
 # Calculador de Elementos en Planos/Documentos
 
-Aplicación Streamlit para medir elementos en imágenes o PDFs. Sube un documento, define las dimensiones reales del papel y dibuja un rectángulo sobre el elemento para obtener sus dimensiones reales y porcentuales.
+Aplicación desarrollada con Streamlit para medir elementos en imágenes o PDFs. Permite cargar un documento, definir sus dimensiones reales, dibujar un rectángulo sobre el elemento a medir y guardar las mediciones con nombre, etiquetas y cuadrante para su análisis posterior.
 
 ## Contenido del repositorio
 
 - `app.py` — aplicación principal en Streamlit.
-- `requirements.txt` — dependencias usadas por el proyecto.
+- `requirements.txt` — dependencias del proyecto.
+- `README.md` — documentación del proyecto.
+
+## Funcionalidades
+
+- Carga de imágenes y PDFs.
+- Definición manual de ancho y alto reales del documento.
+- Dibujo de un rectángulo sobre el elemento a medir.
+- Cálculo de:
+  - ancho real
+  - alto real
+  - área real
+  - porcentaje respecto al ancho total
+  - porcentaje respecto al alto total
+  - porcentaje de área respecto al documento
+- Detección del cuadrante del elemento en la página.
+- Asignación de nombre y etiquetas a cada medición.
+- Guardado de mediciones en memoria.
+- Visualización de todas las mediciones realizadas.
+- Descarga de la planilla de mediciones en formato Excel.
+- Botón para limpiar la selección del rectángulo.
 
 ## Requisitos
 
 - Windows, macOS o Linux
-- Python 3.11 (se recomienda)
-- `git` (para subir al repositorio)
+- Python 3.11 (recomendado)
+- `git`
 
 ## Instalación (Windows - PowerShell)
 
@@ -29,26 +49,28 @@ py -3.11 -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
-Si tu sistema no tiene `py -3.11`, descarga e instala Python 3.11 desde https://www.python.org/
+Si tu sistema no tiene `py -3.11`, instala Python 3.11 desde https://www.python.org/
 
-3. Actualiza `pip` e instala dependencias:
+3. Actualiza `pip` e instala las dependencias:
 
 ```powershell
 python -m pip install --upgrade pip wheel setuptools
 pip install -r requirements.txt
 ```
 
-4. Ejecuta la app:
+4. Ejecuta la aplicación:
 
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Abre la URL que Streamlit muestra (normalmente `http://localhost:8501`).
+Abre la URL que Streamlit muestra, normalmente:
+
+```text
+http://localhost:8501
+```
 
 ## Instalación con Conda
-
-Si prefieres `conda`:
 
 ```bash
 conda create -n calcimg python=3.11 -y
@@ -57,33 +79,31 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-## Recomendaciones si falla la instalación
-
-- Si `numpy` intenta compilar (error de Meson/compilador), instala una versión binaria compatible:
-
-```powershell
-pip install numpy==1.25.2
-pip install -r requirements.txt
-```
-
-- Si `pip` no existe en el intérprete, asegúrate de activar correctamente el `venv` o usa el ejecutable directo:
-
-```powershell
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
 ## Uso
 
-1. Sube un PDF o imagen en la barra lateral.
-2. Define `Unidad`, `Ancho real` y `Alto real` (p.ej. 210 x 297 mm para A4).
+1. Sube una imagen o un PDF desde la barra lateral.
+2. Define la unidad de medida y las dimensiones reales del documento.
 3. Ajusta el ancho de visualización si lo deseas.
-4. Dibuja un rectángulo sobre el elemento en la imagen.
-5. Consulta las medidas reales y porcentajes en el panel derecho.
+4. Dibuja un rectángulo sobre el elemento a medir.
+5. Ingresá el nombre y las etiquetas de la medición.
+6. Revisa el cuadrante detectado y la tabla de resultados.
+7. Presiona `Guardar medición` para registrar la medición.
+8. Descargá la planilla Excel con todas las mediciones guardadas.
 
 ## Archivos importantes
 
 - `app.py` — lógica principal y UI.
-- `requirements.txt` — versiones recomendadas de dependencias.
+- `requirements.txt` — dependencias del proyecto.
+
+## Dependencias principales
+
+- `streamlit`
+- `streamlit-drawable-canvas`
+- `numpy<2`
+- `pandas`
+- `pymupdf`
+- `pillow`
+- `openpyxl`
 
 ## Licencia
 
