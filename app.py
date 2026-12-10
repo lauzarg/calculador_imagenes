@@ -135,15 +135,58 @@ if uploaded_file is not None:
                 porcentaje_ancho = (elem_ancho_real / ancho_real) * 100
                 porcentaje_alto = (elem_alto_real / alto_real) * 100
 
-                nombre_medicion = st.text_input(
-                    "Nombre de la medición",
-                    placeholder="Ejemplo: Ventana dormitorio"
+                elemento = st.text_input("Elemento")
+                numero_pagina = st.number_input(
+                    "N° pág.", min_value=1, value=1, step=1
                 )
+                actividad = st.text_input("Actividad que realiza")
 
-                etiquetas_texto = st.text_input(
-                    "Etiquetas",
-                    placeholder="Ejemplo: ventana, fachada, norte"
-                )
+                with st.expander("Clasificación", expanded=True):
+                    col_genero, col_funcion, col_iconicidad = st.columns(3)
+                    with col_genero:
+                        genero = st.selectbox(
+                            "Representación",
+                            ["", "MUJER", "HOMBRE", "X"]
+                        )
+                    with col_funcion:
+                        funcion = st.selectbox(
+                            "Función",
+                            [""] + [str(valor) for valor in range(1, 8)]
+                        )
+                    with col_iconicidad:
+                        iconicidad = st.selectbox(
+                            "Iconicidad", ["", "A", "B"]
+                        )
+
+                    col_funcionalidad, col_relacion, col_etiqueta = st.columns(3)
+                    with col_funcionalidad:
+                        funcionalidad = st.multiselect(
+                            "Funcionalidad", ["1", "2", "3"]
+                        )
+                    with col_relacion:
+                        relacion_texto = st.multiselect(
+                            "Relación con texto", ["1", "2", "3"]
+                        )
+                    with col_etiqueta:
+                        etiquetas_verbales = st.multiselect(
+                            "Etiqueta verbal", ["1", "2", "3"]
+                        )
+
+                    contenido_cientifico = st.checkbox("Contenido científico")
+                    col_positivo, col_negativo, col_plano, col_comp = st.columns(4)
+                    with col_positivo:
+                        estereotipo_positivo = st.checkbox("Estereotipo +")
+                    with col_negativo:
+                        estereotipo_negativo = st.checkbox("Estereotipo -")
+                    with col_plano:
+                        plano = st.selectbox(
+                            "Plano (mujer)", ["", "1°", "2°", "="]
+                        )
+                    with col_comp:
+                        actividad_composicion = st.selectbox(
+                            "Actividad / composición",
+                            ["", "Pasiva", "Activa"]
+                        )
 
                 st.info(f"Cuadrante detectado: {cuadrante}")
 
@@ -176,33 +219,65 @@ if uploaded_file is not None:
                 )
 
                 if st.button("Guardar medición"):
-                    if not nombre_medicion.strip():
-                        st.warning("Escribe un nombre para la medición.")
+                    if not elemento.strip():
+                        st.warning("Escribe el elemento que estás registrando.")
                     else:
-                        etiquetas = [
-                            etiqueta.strip()
-                            for etiqueta in etiquetas_texto.split(",")
-                            if etiqueta.strip()
-                        ]
-
+                        centimetros_por_unidad = {
+                            "mm": 0.1,
+                            "cm": 1,
+                            "m": 100,
+                            "pulgadas": 2.54
+                        }[unidad]
                         st.session_state.mediciones.append({
-                            "Nombre": nombre_medicion.strip(),
-                            "Cuadrante": cuadrante,
-                            "Etiquetas": ", ".join(etiquetas),
-                            "Archivo": uploaded_file.name,
-                            "Ancho": elem_ancho_real,
-                            "Alto": elem_alto_real,
-                            "Área": elem_area_real,
-                            "% del ancho": porcentaje_ancho,
-                            "% del alto": porcentaje_alto,
-                            "% del área": porcentaje_area,
-                            "Unidad": unidad
+                            "N°": len(st.session_state.mediciones) + 1,
+                            "N° PAG": int(numero_pagina),
+                            "ELEMENTO": elemento.strip(),
+                            "MUJER": "X" if genero == "MUJER" else "",
+                            "HOMBRE": "X" if genero == "HOMBRE" else "",
+                            "X": "X" if genero == "X" else "",
+                            "SUPERF (cm2)": elem_area_real * centimetros_por_unidad ** 2,
+                            "% PAGINA": porcentaje_area,
+                            "FUNCION": funcion,
+                            "ICONICIDAD": iconicidad,
+                            "FUNCIONALIDAD 1": "X" if "1" in funcionalidad else "",
+                            "FUNCIONALIDAD 2": "X" if "2" in funcionalidad else "",
+                            "FUNCIONALIDAD 3": "X" if "3" in funcionalidad else "",
+                            "RELACION C/TEXTO 1": "X" if "1" in relacion_texto else "",
+                            "RELACION C/TEXTO 2": "X" if "2" in relacion_texto else "",
+                            "RELACION C/TEXTO 3": "X" if "3" in relacion_texto else "",
+                            "ETIQ VERB 1": "X" if "1" in etiquetas_verbales else "",
+                            "ETIQ VERB 2": "X" if "2" in etiquetas_verbales else "",
+                            "ETIQ VERB 3": "X" if "3" in etiquetas_verbales else "",
+                            "CONTENIDO CIENTIFICO": "X" if contenido_cientifico else "",
+                            "ESTEREOTIPOS +": "X" if estereotipo_positivo else "",
+                            "ESTEREOTIPOS -": "X" if estereotipo_negativo else "",
+                            "PLANO (MUJER) 1°": "X" if plano == "1°" else "",
+                            "PLANO (MUJER) 2°": "X" if plano == "2°" else "",
+                            "PLANO (MUJER) =": "X" if plano == "=" else "",
+                            "ACTIVIDAD QUE REALIZA": actividad.strip(),
+                            "ACT/COMP PASIVA": "X" if actividad_composicion == "Pasiva" else "",
+                            "ACT/COMP ACTIVA": "X" if actividad_composicion == "Activa" else "",
+                            "ARCHIVO": uploaded_file.name
                         })
 
                         st.success("Medición guardada correctamente")
    
 if st.session_state.mediciones:
-    df_mediciones = pd.DataFrame(st.session_state.mediciones)
+    columnas_matriz = [
+        "N°", "N° PAG", "ELEMENTO", "MUJER", "HOMBRE", "X",
+        "SUPERF (cm2)", "% PAGINA", "FUNCION", "ICONICIDAD",
+        "FUNCIONALIDAD 1", "FUNCIONALIDAD 2", "FUNCIONALIDAD 3",
+        "RELACION C/TEXTO 1", "RELACION C/TEXTO 2", "RELACION C/TEXTO 3",
+        "ETIQ VERB 1", "ETIQ VERB 2", "ETIQ VERB 3",
+        "CONTENIDO CIENTIFICO", "ESTEREOTIPOS +", "ESTEREOTIPOS -",
+        "PLANO (MUJER) 1°", "PLANO (MUJER) 2°", "PLANO (MUJER) =",
+        "ACTIVIDAD QUE REALIZA", "ACT/COMP PASIVA", "ACT/COMP ACTIVA",
+        "ARCHIVO"
+    ]
+    df_mediciones = pd.DataFrame(
+        st.session_state.mediciones,
+        columns=columnas_matriz
+    )
 
     st.subheader("Mediciones guardadas")
     st.dataframe(df_mediciones, use_container_width=True)

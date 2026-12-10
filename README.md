@@ -21,10 +21,11 @@ Aplicación desarrollada con Streamlit para medir elementos en imágenes o PDFs.
   - porcentaje respecto al alto total
   - porcentaje de área respecto al documento
 - Detección del cuadrante del elemento en la página.
-- Asignación de nombre y etiquetas a cada medición.
+- Registro del elemento y de la actividad que realiza.
+- Clasificación mediante categorías para representación, función, iconicidad, funcionalidad, relación con texto, etiqueta verbal, contenido científico, estereotipos, plano y actividad/composición.
 - Guardado de mediciones en memoria.
 - Visualización de todas las mediciones realizadas.
-- Descarga de la planilla de mediciones en formato Excel.
+- Descarga de una planilla Excel organizada en columnas como la matriz de análisis, con superficie en cm² y porcentaje de página.
 - Botón para limpiar la selección del rectángulo.
 
 ## Requisitos
@@ -85,10 +86,11 @@ python -m streamlit run app.py
 2. Define la unidad de medida y las dimensiones reales del documento.
 3. Ajusta el ancho de visualización si lo deseas.
 4. Dibuja un rectángulo sobre el elemento a medir.
-5. Ingresá el nombre y las etiquetas de la medición.
-6. Revisa el cuadrante detectado y la tabla de resultados.
-7. Presiona `Guardar medición` para registrar la medición.
-8. Descargá la planilla Excel con todas las mediciones guardadas.
+5. Ingresa el elemento, el número de página y la actividad que realiza.
+6. Selecciona las categorías que correspondan en la sección `Clasificación`.
+7. Revisa el cuadrante detectado y las medidas calculadas.
+8. Presiona `Guardar medición` para registrar el elemento.
+9. Descarga la planilla Excel con las categorías distribuidas en columnas.
 
 ## Archivos importantes
 
